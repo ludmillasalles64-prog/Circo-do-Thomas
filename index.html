@@ -1,0 +1,79 @@
+<!DOCTYPE html><html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Circo do Thomas - 1 Aninho</title>
+<style>
+body { font-family: Arial, sans-serif; margin: 0; background: #fff8f0; text-align: center; }
+header { background: linear-gradient(45deg, #ff4d4d, #ffcc00); color: white; padding: 30px 20px; }
+h1 { margin: 0; }
+.section { padding: 20px; }
+.card { background: white; margin: 15px auto; padding: 20px; border-radius: 15px; max-width: 420px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+button { background: #ff4d4d; color: white; border: none; padding: 10px 20px; border-radius: 10px; cursor: pointer; }
+input { padding: 10px; width: 90%; margin: 10px 0; border-radius: 8px; border: 1px solid #ccc; }
+.countdown { font-size: 1.5em; margin-top: 10px; }
+a { text-decoration: none; }
+</style>
+</head>
+<body><header>
+  <h1>🎪 Circo do Thomas 🎪</h1>
+  <p>1 aninho</p>
+  <div class="countdown" id="countdown"></div>
+</header><div class="section">  <div class="card">
+    <h2>Você é nosso convidado!</h2>
+    <p>Venha celebrar o 1º aninho do Thomas com muita alegria e diversão!</p>
+    <p><strong>Data:</strong> <span id="data">2026-06-27</span></p>
+    <p><strong>Horário:</strong> 18:00</p>
+    <p><strong>Local:</strong> Avenida Benedito Bicudo Siqueira, 195 - Laerte Assunção</p>
+  </div>  <div class="card">
+    <h2>Confirme sua presença</h2>
+    <input type="text" id="nome" placeholder="Seu nome">
+    <br>
+    <button onclick="confirmar()">Confirmar via WhatsApp</button>
+    <p id="msg"></p>
+  </div>  <div class="card">
+    <h2>Lista de Presentes 🎁</h2>
+    <p>Se desejar presentear:</p>
+    <ul style="list-style:none; padding:0;">
+      <li>🧸 Brinquedos educativos</li>
+      <li>👕 Roupinhas (1-2 anos)</li>
+      <li>📚 Livrinhos</li>
+    </ul>
+    <p>Ou via Pix:</p>
+    <p><strong>Chave Pix:</strong> (opcional) coloque sua chave Pix aqui</p>
+  </div></div><script>
+// CONTADOR REGRESSIVO
+let dataFesta = new Date(document.getElementById('data').innerText + "T18:00:00");
+let countdownEl = document.getElementById("countdown");
+
+setInterval(() => {
+  let agora = new Date();
+  let diff = dataFesta - agora;
+
+  if (diff <= 0) {
+    countdownEl.innerHTML = "É hoje! 🎉";
+    return;
+  }
+
+  let dias = Math.floor(diff / (1000 * 60 * 60 * 24));
+  let horas = Math.floor((diff / (1000 * 60 * 60)) % 24);
+
+  countdownEl.innerHTML = `Faltam ${dias} dias e ${horas} horas 🎈`;
+}, 1000);
+
+// WHATSAPP CONFIRMAÇÃO
+function confirmar() {
+  let nome = document.getElementById('nome').value;
+  if(nome === '') {
+    document.getElementById('msg').innerText = 'Digite seu nome!';
+    return;
+  }
+
+  let telefone = '5512982089377'; // coloque seu número com DDD
+  let mensagem = `Olá! Confirmo presença no aniversário do Thomas. Nome: ${nome}`;
+  let url = `https://wa.me/${telefone}?text=${encodeURIComponent(mensagem)}`;
+
+  window.open(url, '_blank');
+}
+</script></body>
+</html>
